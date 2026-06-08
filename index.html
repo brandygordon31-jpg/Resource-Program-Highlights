@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CLC Weekly Workshop Program | Brandy Gordon</title>
+<style>
+  :root {
+    --navy:  #1B3A5C;
+    --teal:  #2A7F6F;
+    --gold:  #D4A017;
+    --mid:   #4A6FA5;
+    --light: #EEF4F7;
+    --lgray: #F5F7FA;
+    --text:  #2C2C2C;
+    --sub:   #555;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.65; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  nav .brand { color: var(--gold); font-weight: 700; font-size: .95rem; padding: 1rem 0; white-space: nowrap; }
+  nav ul { list-style: none; display: flex; gap: .25rem; flex-wrap: wrap; }
+  nav ul li a {
+    color: rgba(255,255,255,.82); text-decoration: none;
+    font-size: .82rem; padding: .55rem .75rem; border-radius: 4px;
+    transition: background .2s, color .2s;
+  }
+  nav ul li a:hover { background: var(--teal); color: #fff; }
+
+  /* ── HERO ── */
+  #hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2540 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--teal), var(--gold), var(--teal));
+  }
+  #hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); color: #fff; font-weight: 800; letter-spacing: -.5px; }
+  #hero .sub { font-size: clamp(1rem, 2.5vw, 1.35rem); color: var(--gold); font-weight: 700; margin: .6rem 0 1.2rem; }
+  #hero .desc { color: rgba(255,255,255,.78); max-width: 620px; margin: 0 auto 1.5rem; font-size: 1rem; }
+  #hero .author { color: rgba(255,255,255,.55); font-style: italic; font-size: .9rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 4rem 2rem; }
+  section:nth-child(even) { background: var(--lgray); }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  h2 {
+    font-size: 1.75rem; color: var(--navy); font-weight: 800;
+    padding-bottom: .5rem; margin-bottom: 1.25rem;
+    border-bottom: 3px solid var(--gold);
+    display: inline-block;
+  }
+  h3 { font-size: 1.1rem; color: var(--teal); font-weight: 700; margin: 1.4rem 0 .5rem; }
+  p { margin-bottom: .9rem; color: var(--text); font-size: .97rem; }
+
+  /* ── STATS BAR ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px; background: var(--mid); border-radius: 8px; overflow: hidden;
+    margin: 2rem 0;
+    box-shadow: 0 4px 16px rgba(27,58,92,.15);
+  }
+  .stat { background: var(--navy); padding: 1.4rem 1rem; text-align: center; }
+  .stat .val { font-size: 2.4rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat .lbl { font-size: .78rem; color: rgba(255,255,255,.75); margin-top: .35rem; text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ── CATEGORY TABLE ── */
+  .cat-table { width: 100%; border-collapse: collapse; margin-top: 1rem; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .cat-table tr:nth-child(odd)  td:last-child { background: var(--lgray); }
+  .cat-table tr:nth-child(even) td:last-child { background: #fff; }
+  .cat-table td { padding: .75rem 1rem; vertical-align: top; font-size: .92rem; border-bottom: 1px solid #e0e6ed; }
+  .cat-table td:first-child {
+    background: var(--navy); color: #fff; font-weight: 700;
+    width: 190px; min-width: 150px;
+  }
+  .cat-table tr:last-child td { border-bottom: none; }
+
+  /* ── SITE SPOTLIGHTS ── */
+  .spotlight {
+    background: #fff; border-radius: 10px; margin-bottom: 1.75rem;
+    box-shadow: 0 2px 12px rgba(27,58,92,.1); overflow: hidden;
+  }
+  .spotlight-header {
+    background: var(--teal); padding: .9rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+  }
+  .spotlight-header .site-name { color: #fff; font-weight: 700; font-size: 1rem; }
+  .spotlight-header .site-years { color: var(--gold); font-weight: 700; font-size: .95rem; }
+  .spotlight-body { padding: 1.2rem 1.5rem; }
+  .topics { font-size: .88rem; color: var(--text); margin-bottom: .9rem; }
+  .topics strong { color: var(--teal); }
+  .spotlight-body ul { padding-left: 1.25rem; }
+  .spotlight-body ul li { margin-bottom: .45rem; font-size: .93rem; color: var(--text); }
+  .partners {
+    margin-top: .9rem; font-size: .87rem; font-style: italic; color: var(--mid);
+    border-top: 1px solid #e0e6ed; padding-top: .75rem;
+  }
+  .partners strong { color: var(--teal); }
+
+  /* ── THEMES TABLE ── */
+  .themes-table { width: 100%; border-collapse: collapse; margin-top: 1rem; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .themes-table tr:nth-child(odd)  td:last-child { background: var(--lgray); }
+  .themes-table tr:nth-child(even) td:last-child { background: #fff; }
+  .themes-table td { padding: .9rem 1rem; vertical-align: top; font-size: .92rem; border-top: 2px solid var(--teal); }
+  .themes-table td:first-child { font-weight: 700; color: var(--navy); width: 210px; min-width: 160px; }
+
+  /* ── LOOKING AHEAD ── */
+  #looking-ahead { background: #fff; }
+  .region-card {
+    border-left: 4px solid var(--teal); background: var(--lgray);
+    border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin-bottom: 1rem;
+  }
+  .region-card .region-label { font-weight: 800; color: var(--navy); font-size: 1rem; margin-bottom: .35rem; }
+  .region-card p { margin: 0; font-size: .93rem; color: var(--sub); }
+  .resp-list { list-style: none; padding: 0; margin: .5rem 0 1rem; }
+  .resp-list li {
+    padding: .55rem .75rem .55rem 2.5rem; position: relative;
+    font-size: .93rem; color: var(--text);
+    border-bottom: 1px solid #e8edf2;
+  }
+  .resp-list li::before {
+    content: '✓'; position: absolute; left: .75rem;
+    color: var(--teal); font-weight: 700;
+  }
+  .resp-list li:last-child { border-bottom: none; }
+  .priorities-box {
+    background: var(--navy); color: #fff; border-radius: 10px;
+    padding: 1.5rem 1.75rem; margin-top: 1.25rem;
+  }
+  .priorities-box h3 { color: var(--gold); margin-top: 0; }
+  .priorities-box p { color: rgba(255,255,255,.85); margin: 0; font-size: .95rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,.6);
+    text-align: center; padding: 2rem 1rem; font-size: .85rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .cat-table td:first-child { width: 120px; min-width: 100px; font-size: .82rem; }
+    .themes-table td:first-child { width: 140px; min-width: 110px; }
+    section { padding: 2.5rem 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">CLC Workshop Program</div>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#spotlights">Spotlights</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#looking-ahead">Looking Ahead</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <h1>CLC Weekly Workshop Program</h1>
+    <div class="sub">Program Highlights &nbsp;|&nbsp; 2024-2026</div>
+    <p class="desc">A cross-site overview of workshop delivery, community engagement, and college and career readiness programming across our academies.</p>
+    <p class="author">Prepared by: Brandy Gordon</p>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <h2>Program Overview</h2>
+    <p>The CLC Weekly Workshop Program represents a sustained, site-based effort to deliver high-quality college- and career-readiness programming to youth enrolled in our academies. Between 2024 and 2026, CLCs led <strong>182 structured workshops</strong>, small groups, community partner visits, incentive events, and field trips, building a consistent learning environment that supports participants' academic, professional, and personal development.</p>
+    <p>This highlight reflects portfolio documentation submitted by CLCs across 16 active sites. The five most active sites, ranked by volume of documented programming, are featured in detail.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="val">18</div><div class="lbl">Active CLC Sites</div></div>
+      <div class="stat"><div class="val">2024–2026</div><div class="lbl">Years Documented</div></div>
+      <div class="stat"><div class="val">182</div><div class="lbl">Activities Documented</div></div>
+      <div class="stat"><div class="val">5</div><div class="lbl">Top Sites Featured</div></div>
+      <div class="stat"><div class="val">8+</div><div class="lbl">Workshop Categories</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <h2>Workshop Categories Delivered</h2>
+    <table class="cat-table">
+      <tbody>
+        <tr><td>College Readiness</td><td>FAFSA, CommonApp, scholarships, student loans, college comparison, college search</td></tr>
+        <tr><td>Career Development</td><td>Mock interviews, resume writing, CareerOneStop, LinkedIn, professional email, entrepreneurship</td></tr>
+        <tr><td>Life Skills</td><td>Financial literacy (12-lesson series), budgeting, cost of living, time management, and test-taking strategies</td></tr>
+        <tr><td>Social-Emotional Learning</td><td>Goal setting, dealing with change, GPI interventions, self-advocacy, media literacy, mental wellness</td></tr>
+        <tr><td>Military &amp; Service Pathways</td><td>Army, Navy, Coast Guard, Marines, ASVAB prep, five branches overview</td></tr>
+        <tr><td>Community Partner Visits</td><td>MCH Family Outreach, PBRCADA, Basin Lifehouse, UTPB, university reps, trade programs</td></tr>
+        <tr><td>Incentive &amp; Celebration</td><td>VIP parties, monthly giveaways, Senior Banquet, EAA Graduation, holiday events</td></tr>
+        <tr><td>Arts, Media &amp; Culture</td><td>Art, music, journalism, photography, cyberbullying awareness, and cultural celebrations</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SITE SPOTLIGHTS -->
+<section id="spotlights">
+  <div class="container">
+    <h2>Site Spotlights</h2>
+    <p>The following sites demonstrated the highest volume of documented programming activity across the 2024-2026 period. Each spotlight reflects the breadth of event types, community partnerships, and topical focus areas sustained over time.</p>
+
+    <!-- Ector -->
+    <div class="spotlight">
+      <div class="spotlight-header">
+        <span class="site-name">Ector County &nbsp;(EAA - West Texas)</span>
+        <span class="site-years">2024-2026</span>
+      </div>
+      <div class="spotlight-body">
+        <p class="topics"><strong>Topics:</strong> FAFSA &nbsp;|&nbsp; College Comparison &nbsp;|&nbsp; Interview Practice &nbsp;|&nbsp; Financial Literacy &nbsp;|&nbsp; Time Management &nbsp;|&nbsp; Test-Taking &nbsp;|&nbsp; Military Pathways</p>
+        <ul>
+          <li>Delivered consistent weekly programming across all 12 months with College/Career (CC) and Life Coaching (LC) tracks running in parallel.</li>
+          <li>Hosted recurring onsite visitors from PBRCADA, MCH Family Outreach, Basin Lifehouse, UTPB, and the U.S. Army, Navy, and Coast Guard.</li>
+          <li>Created original engagement events, including ECTOROPOLY, an Egg Hunt, Cinco de Mayo competition, and a monthly VIP Pizza Party, all tied to incentive structures.</li>
+          <li>GCs led standalone small group sessions on self-advocacy, demonstrating peer leadership development at the site level.</li>
+          <li>Managed GPI intervention small groups alongside standard programming, reflecting trauma-informed practice built into the weekly schedule.</li>
+          <li>Documented over 80 individual events from January 2025 through August 2025 alone.</li>
+        </ul>
+        <p class="partners"><strong>Key community partners:</strong> PBRCADA, MCH Family Outreach, Basin Lifehouse, UTPB, Army, Navy, Coast Guard</p>
+      </div>
+    </div>
+
+    <!-- Escambia -->
+    <div class="spotlight">
+      <div class="spotlight-header">
+        <span class="site-name">Escambia County &nbsp;(ECAA - Northwest Florida)</span>
+        <span class="site-years">2024-2026</span>
+      </div>
+      <div class="spotlight-body">
+        <p class="topics"><strong>Topics:</strong> FAFSA &amp; TRiO &nbsp;|&nbsp; CommonApp &nbsp;|&nbsp; Trades Pathways &nbsp;|&nbsp; Entrepreneurship &nbsp;|&nbsp; ASVAB &nbsp;|&nbsp; Cyberbullying &nbsp;|&nbsp; Gratitude/SEL</p>
+        <ul>
+          <li>Sustained programming across full academic years 2024 and 2025 with strong alignment to postsecondary planning themes.</li>
+          <li>Produced a FAFSA-TRiO Combo event, reflecting intentional cross-program collaboration for maximum participant impact.</li>
+          <li>Featured a recurring College and Career Event series spotlighting trade careers: Electrician, Plumber, Pipefitter, and Welder.</li>
+          <li>Delivered a Take Ownership Bulletin Board initiative in March 2025, extending workshop content into the physical environment.</li>
+          <li>Incorporated a Gratitude Reflections series in both 2024 and 2025, establishing a consistent Thanksgiving-season SEL touchpoint.</li>
+          <li>Hosted Art, Music, Journalism, and Photography alongside an Entrepreneurship session, broadening non-traditional career exposure.</li>
+        </ul>
+        <p class="partners"><strong>Key community partners:</strong> TRiO, military recruiters, trade program representatives</p>
+      </div>
+    </div>
+
+    <!-- Broward -->
+    <div class="spotlight">
+      <div class="spotlight-header">
+        <span class="site-name">Broward County &nbsp;(BAA - South Florida)</span>
+        <span class="site-years">2025-2026</span>
+      </div>
+      <div class="spotlight-body">
+        <p class="topics"><strong>Topics:</strong> SEL &nbsp;|&nbsp; Career Readiness &nbsp;|&nbsp; College Planning &nbsp;|&nbsp; Life Skills</p>
+        <ul>
+          <li>Maintained full-year 2025 monthly programming documentation across all 12 months, reflecting consistent delivery.</li>
+          <li>SEL was a documented focus area, with dedicated SEL-Other sessions embedded alongside standard workshop tracks.</li>
+          <li>The site demonstrates strong scheduling discipline and consistent documentation throughout the program year.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gwinnett -->
+    <div class="spotlight">
+      <div class="spotlight-header">
+        <span class="site-name">Gwinnett County &nbsp;(GCAA - Metro Atlanta)</span>
+        <span class="site-years">2024-2026</span>
+      </div>
+      <div class="spotlight-body">
+        <p class="topics"><strong>Topics:</strong> Eisenhower Matrix &nbsp;|&nbsp; Entrepreneurship &nbsp;|&nbsp; Graduation Planning &nbsp;|&nbsp; Guest Speakers &nbsp;|&nbsp; Voter Registration</p>
+        <ul>
+          <li>Delivered the Eisenhower Matrix Activity in April 2025, a direct application of time management theory to participant planning skills.</li>
+          <li>Ran an Entrepreneurship Workshop in October 2025, consistent with a recurring theme across multiple program years.</li>
+          <li>2026 programming structured around a Workshop / Table / Activity / Visitor format, signaling strong facilitation systems at the site.</li>
+          <li>Hosted a Voter Registration Support event in April 2026, expanding civic engagement beyond traditional career and college content.</li>
+          <li>Brought in external guest speakers regularly, including Ms. Karina in January 2026, supporting real-world mentorship connections.</li>
+        </ul>
+        <p class="partners"><strong>Key community partners:</strong> Guest speakers, Army National Guard</p>
+      </div>
+    </div>
+
+    <!-- Lowcountry -->
+    <div class="spotlight">
+      <div class="spotlight-header">
+        <span class="site-name">Lowcountry &nbsp;(South Carolina)</span>
+        <span class="site-years">2024-2026</span>
+      </div>
+      <div class="spotlight-body">
+        <p class="topics"><strong>Topics:</strong> Goal Setting &nbsp;|&nbsp; Military Pathways &nbsp;|&nbsp; Field Trips &nbsp;|&nbsp; Trade Careers &nbsp;|&nbsp; Community Partners</p>
+        <ul>
+          <li>Organized a field trip to Kenneth Shuler Cosmetology School in June 2025, giving participants direct exposure to a trade career pathway.</li>
+          <li>Hosted Navy and Marine recruiters as onsite visitors, reflecting strong military career programming embedded in weekly scheduling.</li>
+          <li>Participated in TTC Career Day in March 2026, a community-based career exploration event extending program reach beyond the center.</li>
+          <li>Arc Labs' partnership visit in March 2026 expanded participant exposure to technology and innovation sectors.</li>
+          <li>Goal Setting workshop in May 2025 grounded SEL programming in practical future-planning frameworks.</li>
+        </ul>
+        <p class="partners"><strong>Key community partners:</strong> Navy, Marines, Arc Labs, TTC, Kenneth Shuler Cosmetology</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- THEMES -->
+<section id="themes">
+  <div class="container">
+    <h2>Cross-Site Themes &amp; Observations</h2>
+    <p>Across all documented sites, several themes emerged consistently, reflecting the strength of the college- and career-readiness platform.</p>
+    <table class="themes-table">
+      <tbody>
+        <tr>
+          <td>Community Partnership as a Core Strategy</td>
+          <td>Nearly every high-activity site integrates regular onsite visitors from community agencies, military branches, higher education institutions, and trade programs. This is not supplemental programming: it is a core delivery mechanism that extends the CLC's reach and credibility with participants.</td>
+        </tr>
+        <tr>
+          <td>Parallel Programming Tracks</td>
+          <td>Sites like Ector demonstrate the value of running simultaneous College/Career (CC) and Life Coaching (LC) tracks, enabling CLCs to meet participants in both academic and personal development domains within the same week.</td>
+        </tr>
+        <tr>
+          <td>Incentive Structures Drive Engagement</td>
+          <td>VIP parties, monthly giveaways, and themed celebrations are consistently tied to milestone achievement. This reflects intentional use of positive reinforcement, a key lever in trauma-informed, strengths-based program design.</td>
+        </tr>
+        <tr>
+          <td>Seasonal and Culturally Responsive Programming</td>
+          <td>Holiday crafts, Thanksgiving reflections, cultural competitions, and seasonal events appear across multiple sites, showing CLCs adapting content to the rhythms of their communities.</td>
+        </tr>
+        <tr>
+          <td>GC Leadership as a Development Lever</td>
+          <td>At Ector, Guide Counselors led their own small group sessions, signaling a program culture that builds peer leadership capacity alongside participant outcomes.</td>
+        </tr>
+        <tr>
+          <td>Postsecondary Planning is Year-Round</td>
+          <td>FAFSA support, college comparison, CommonApp workshops, and scholarship content appear across virtually every site and every time of year, not just in senior season or spring.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- LOOKING AHEAD -->
+<section id="looking-ahead">
+  <div class="container">
+    <h2>Looking Ahead: Proposed Regional Coordinator Model</h2>
+    <p>The CLC program has been restructured into three regionally shared positions, each supported by a Community Coordinator who manages activities, community partnerships, and events across their assigned sites. This shift reflects a strategic move toward coordinated regional delivery while maintaining the site-level consistency that has defined the program's success.</p>
+
+    <h3>Regional Structure</h3>
+
+    <div class="region-card">
+      <div class="region-label">Region 1 &mdash; Florida</div>
+      <p>Broward, Duval, Escambia County, Hillsborough, Lee County, Marion County, Miami-Dade, Santa Rosa, Sarasota, St. Lucie, and any new sites. This region carries the highest volume of active sites and will require structured check-in cycles and a shared community partner calendar to sustain programming consistency.</p>
+    </div>
+
+    <div class="region-card">
+      <div class="region-label">Region 2 &mdash; Vegas</div>
+      <p>Hope Vegas and Clark County sites. This is a smaller-footprint region with growth potential. The coordinator will focus on deepening community partnerships, building out the event calendar, and establishing documentation systems that position all sites for expanded programming in the next cycle.</p>
+    </div>
+
+    <div class="region-card">
+      <div class="region-label">Region 3 &mdash; Washington, Ector, and Georgia</div>
+      <p>Ector County (TX), Gwinnett, DeKalb, and Washington. This region spans the most geographic distance and includes the network's single most active site. The coordinator will need a strong system for virtual coordination between sites, with Ector's partnerships serving as a replicable framework for other locations.</p>
+    </div>
+
+    <h3>Coordinator Responsibilities</h3>
+    <p>Each Community Coordinator will be responsible for the following across their assigned sites:</p>
+    <ul class="resp-list">
+      <li>Planning and facilitating events at each site</li>
+      <li>Managing and maintaining relationships with regional community partners, military recruiters, and educational institutions</li>
+      <li>Submitting monthly portfolio documentation for each site, including event photos, materials, and participant tracking</li>
+      <li>Participating in regional coordinator check-ins to share programming ideas, troubleshoot challenges, and align on network priorities</li>
+      <li>Supporting incentive and celebration event coordination, including VIP events and monthly engagement activities</li>
+    </ul>
+
+    <div class="priorities-box">
+      <h3>Transition Priorities</h3>
+      <p>As the network moves into this new structure, four priorities will anchor a successful transition: administering a needs assessment, building a standardized monthly planning template that each coordinator uses across their sites, creating a shared regional community partner tracker so partnerships are not lost in the structural shift, and establishing a cross-region learning rhythm where coordinators share what is working. The programming depth documented in this highlight represents what the model can produce at its best. The regional coordinator structure is designed to sustain that quality, even as the team size decreases.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Brandy Gordon</strong> &nbsp;&bull;&nbsp; Training &amp; Development | Senior Manager</p>
+  <p style="margin-top:.5rem;">CLC Weekly Workshop Program Highlights &nbsp;&bull;&nbsp; 2024-2026</p>
+</footer>
+
+</body>
+</html>
